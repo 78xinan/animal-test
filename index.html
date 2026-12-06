@@ -71,8 +71,20 @@ footer{text-align:center;color:#b09a8a;font-size:11px;margin-top:26px}
 <body>
 <div class="wrap">
 
+  <!-- 兑换码 -->
+  <div id="view-gate" class="card">
+    <div class="big-emoji">🔒</div>
+    <h1 style="font-size:21px">这是完整版测评<br>请输入兑换码</h1>
+    <p class="sub">购买后会自动收到兑换码，输入后开始测试。<br>输过一次后，这台手机下次直接进。</p>
+    <input id="code-input" maxlength="12" placeholder="输入兑换码" style="
+      width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;
+      font-size:17px;text-align:center;letter-spacing:3px;background:#fffaf4;outline:none">
+    <div id="gate-err" style="color:#e5484d;font-size:13px;margin-top:8px;min-height:16px"></div>
+    <button class="btn" onclick="checkCode()">进入测试</button>
+  </div>
+
   <!-- 首页 -->
-  <div id="view-home" class="card">
+  <div id="view-home" class="card hidden">
     <div class="big-emoji">🐾</div>
     <h1>测测你是哪种<br>动物系人格</h1>
     <p class="sub">16 道题，每道 2 选 1，1 分钟出结果。<br>从 16 种 MBTI 动物系里，找出灵魂里住着的那只小动物。</p>
@@ -207,10 +219,34 @@ function renderQ(){
   });
 }
 function show(id){
-  ["view-home","view-quiz","view-result"].forEach(v=>
+  ["view-gate","view-home","view-quiz","view-result"].forEach(v=>
     document.getElementById(v).classList.toggle("hidden", v!==id));
   window.scrollTo(0,0);
 }
+/* 100 个码池（base64 存储），任一码可进入；完整清单见 codes.txt
+   换码方法：btoa(JSON.stringify(码数组)) 生成新值替换，并同步发货码池 */
+const CODES_B64 = "WyJSOUVIViIsIjJORFc5IiwiM1NDNDYiLCJOSDlTUyIsIlpTVExXIiwiSkVWNUwiLCJQMlJDViIsIlY4NUtTIiwiSjlKM0QiLCJHQzRGVSIsIkhISzlHIiwiODlVRkciLCJGQ0FGViIsIjlERzRFIiwiQkw0U1giLCJLOUxFSCIsIjlTUFY2IiwiNVRNSlQiLCI4REJXTCIsIkhTWU1aIiwiVU5BNkMiLCJCSlU2TSIsIjJGQkNGIiwiWURRRDgiLCJXQUhEQiIsIjNRUlFFIiwiS1lXS0UiLCJLOEFIOSIsIlE1WTVHIiwiWFhIVDQiLCIyUlpWQiIsIjg2RjJSIiwiM01QN0giLCI1MjhCSiIsIjY4VUM2IiwiRDVRQ1MiLCI2N1I1WiIsIktHWEhRIiwiR0RCRFUiLCJCOUFXUyIsIjhUUlpCIiwiSDc2UFEiLCJXSlBDRyIsIkFaVUtZIiwiSFBONk4iLCJUSkZTMyIsIldWUkxaIiwiNDM3TloiLCIyQzM1SiIsIlJOTkdKIiwiNUdaQ1MiLCJQUzJKTSIsIkxVMzM5IiwiRDYyOVAiLCJSQlVVRSIsIkFUUEZMIiwiQjJINTIiLCJOWUYzVSIsIlpZWFdWIiwiQVhDR0IiLCJYQ041UiIsIkRKRDJGIiwiUjJWWEIiLCJURFA5MyIsIkdGVU1SIiwiOVpONVciLCJQR0Q2WSIsIk5OTFpGIiwiU1ZZWkIiLCI3UjJHUiIsIlROQk02IiwiRVJOV1IiLCJZS01HRyIsIkFFQkZQIiwiQjhDRVYiLCJTR1VFQyIsIlE0N0JBIiwiRjQyOFgiLCI3RFBSQSIsIjIyUU02IiwiMzhCOEYiLCIyR0JGRSIsIlFROTNSIiwiNzVONlAiLCJEOExLTCIsIlU2NVpTIiwiNFQ2Sk0iLCI5MzNMTiIsIjNLM1dOIiwiUVc3NDUiLCJVWkQ5QyIsIkNIQlA1IiwiSkRCQVQiLCJCRkhDTCIsIjdSTEY3IiwiQlVYM0oiLCJRNDhURSIsIk5QWU5GIiwiV1pFMk0iLCJCWFBKUyJd";
+function checkCode(){
+  const v = document.getElementById("code-input").value.trim().toUpperCase();
+  const err = document.getElementById("gate-err");
+  let ok=false;
+  try{ ok = JSON.parse(atob(CODES_B64)).includes(v); }catch(e){}
+  if(ok){
+    try{ localStorage.setItem("at_unlocked","1"); }catch(e){}
+    show("view-home");
+  } else {
+    err.textContent = "兑换码不对，请核对购买后收到的码再试";
+  }
+}
+document.getElementById("code-input").addEventListener("keydown", e=>{
+  if(e.key==="Enter") checkCode();
+});
+function initGate(){
+  let unlocked=false;
+  try{ unlocked = localStorage.getItem("at_unlocked")==="1"; }catch(e){}
+  show(unlocked ? "view-home" : "view-gate");
+}
+initGate();
 function pick(d){
   const A = letters[d.a]||0, B = letters[d.b]||0;
   return A > B ? d.a : B > A ? d.b : d.tie;
