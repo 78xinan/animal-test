@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测测你是哪种动物系人格</title>
+<style>
+:root{
+  --bg:#fdf6ec; --card:#ffffff; --ink:#3a2f2a; --sub:#8a7a70;
+  --acc:#ff8a5c; --acc2:#ffb98a; --line:#f3e9dd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(180deg,#fff7ee 0%,#fdeee2 60%,#f9e2d0 100%);
+  color:var(--ink); min-height:100vh; padding:24px 16px 48px;
+}
+.wrap{max-width:520px;margin:0 auto}
+.card{
+  background:var(--card);border-radius:24px;padding:26px 20px;
+  box-shadow:0 10px 30px rgba(180,120,80,.12);
+}
+h1{font-size:25px;line-height:1.4;margin-bottom:8px}
+.sub{color:var(--sub);font-size:14px;line-height:1.7}
+.big-emoji{font-size:60px;text-align:center;margin:12px 0}
+.btn{
+  display:block;width:100%;border:none;background:var(--acc);color:#fff;
+  font-size:16px;font-weight:600;padding:13px;border-radius:999px;margin-top:16px;
+  cursor:pointer;box-shadow:0 6px 16px rgba(255,138,92,.35);
+}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#f5ede4;color:var(--ink);box-shadow:none;margin-top:10px}
+.btn.small{width:auto;display:inline-block;padding:8px 18px;font-size:13px;margin:0}
+.hidden{display:none}
+/* gate */
+.gate-input{
+  width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;
+  font-size:17px;text-align:center;letter-spacing:3px;background:#fffaf4;outline:none;margin-top:14px;
+}
+.gate-err{color:#e5484d;font-size:13px;margin-top:8px;min-height:16px}
+/* quiz */
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px;transition:width .3s}
+.qnum{font-size:12px;color:var(--sub);margin-bottom:12px}
+.qq{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:16px}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:#fffaf4;border:2px solid var(--line);border-radius:14px;
+  padding:11px 12px;margin-bottom:9px;font-size:14px;color:var(--ink);cursor:pointer;transition:.15s;line-height:1.5;
+}
+.opt:active{border-color:var(--acc);background:#fff4ec;transform:scale(.98)}
+.opt .tag{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
+  border:1.5px solid var(--line);
+}
+/* type view */
+.mbti{
+  text-align:center;font-size:36px;font-weight:900;letter-spacing:5px;
+  background:linear-gradient(90deg,var(--acc),#c86bff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.typename{text-align:center;font-size:15px;font-weight:700;margin-top:4px}
+.typetheme{text-align:center;color:var(--acc);font-size:13px;margin-top:2px}
+.typedesc{background:#fffaf4;border-radius:16px;padding:14px;margin-top:16px;font-size:14px;line-height:1.8;color:#5c4d43}
+.pick-title{font-size:14px;font-weight:700;margin:18px 0 10px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acard{
+  background:#fffaf4;border:2px solid var(--line);border-radius:16px;padding:14px 10px;
+  text-align:center;cursor:pointer;transition:.15s;
+}
+.acard:active{border-color:var(--acc);background:#fff4ec;transform:scale(.97)}
+.acard .ae{font-size:38px}
+.acard .an{font-size:15px;font-weight:800;margin-top:6px}
+.acard .at{font-size:11px;color:var(--sub);line-height:1.5;margin-top:4px}
+/* final */
+.res-emoji{font-size:76px;text-align:center;margin:8px 0}
+.res-name{text-align:center;font-size:24px;font-weight:800}
+.res-sub{text-align:center;font-size:14px;color:var(--acc);font-weight:700;margin-top:6px}
+.res-one{text-align:center;font-size:14px;color:#5c4d43;line-height:1.8;margin-top:10px;padding:0 8px}
+.bars{margin-top:18px}
+.bar{margin-bottom:11px}
+.bar .bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-bottom:4px}
+.bar .bl b{color:var(--ink)}
+.bar .bt{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:99px;transition:width .8s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:#6b5a4e}
+.actions{margin-top:20px}
+.actions .btn{margin-top:10px}
+footer{text-align:center;color:#b09a8a;font-size:11px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 兑换码门禁 -->
+  <div id="view-gate" class="card">
+    <div class="big-emoji">🔒</div>
+    <h1 style="font-size:20px">这是完整版测评<br>请输入兑换码</h1>
+    <p class="sub">购买后会自动收到兑换码，输入后开始测试。<br>输过一次后，这台手机下次直接进。</p>
+    <input id="code-input" class="gate-input" maxlength="12" placeholder="输入兑换码">
+    <div id="gate-err" class="gate-err"></div>
+    <button class="btn" onclick="checkCode()">进入测试</button>
+  </div>
+
+  <!-- 首页 -->
+  <div id="view-home" class="card hidden">
+    <div class="big-emoji">🐾</div>
+    <h1>测测你是哪种<br>动物系人格</h1>
+    <p class="sub">32 道题 · 4 个维度 · 57 种动物。<br>看看你的 MBTI 里住着哪种小动物。</p>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+  </div>
+
+  <!-- 答题 -->
+  <div id="view-quiz" class="card hidden">
+    <div class="qnum" id="qcount"></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <p class="qq" id="qtext"></p>
+    <div id="qopts"></div>
+    <p class="sub" style="margin-top:12px;text-align:center">凭第一直觉选，不要想太久哦</p>
+  </div>
+
+  <!-- 结果 -->
+  <div id="view-final" class="card hidden">
+    <div class="res-emoji" id="f-emoji"></div>
+    <div class="res-name" id="f-name"></div>
+    <div class="res-sub" id="f-sub"></div>
+    <div class="res-one" id="f-one"></div>
+    <div class="typedesc" id="f-typedesc" style="margin-top:14px"></div>
+    <div class="bars" id="f-bars"></div>
+    <div class="chips" id="f-chips"></div>
+    <div class="actions">
+      <button class="btn" onclick="shareResult()">分享我的结果</button>
+      <button class="btn ghost" onclick="goHome()">再测一次</button>
+    </div>
+  </div>
+
+  <footer>动物系人格测试 · 纯娱乐，结果仅供自娱自乐 🐱</footer>
+</div>
+
+<script>
+/* ========= 16 类 MBTI × 57 种动物 ========= */
+const TYPES = [
+{mbti:"ISTJ",name:"物流师",theme:"勤奋与秩序",color:"#facc15",
+ desc:"你是维持世界秩序的人。计划、执行、闭环，生活像一张物流表：事事有安排，件件有着落。别人信你，因为你的话有分量。弱点是太讲规矩，偶尔也允许自己「乱」一下。",
+ a:[
+  {n:"蜜蜂",e:"🐝",t:"勤奋、有组织、负责任，是社会的基石"},
+  {n:"蚂蚁",e:"🐜",t:"极度自律，为团队默默贡献，不辞辛劳"},
+  {n:"海龟",e:"🐢",t:"稳重、长寿、有耐心，一步一个脚印"},
+  {n:"犀牛",e:"🦏",t:"坚定，认定目标就不回头，有强大的防御力"}]},
+{mbti:"ISFJ",name:"守卫者",theme:"温和与忠诚",color:"#b08968",
+ desc:"你是团里安静的守护者。记得每个人的喜好，默默做完所有照顾的事，把自己排到最后。你的温柔不是软弱，是忠诚到骨子里。记住：保护别人的人，也需要被保护。",
+ a:[
+  {n:"鹿",e:"🦌",t:"温和、保护性强、忠诚，总在默默守护身边"},
+  {n:"狗",e:"🐶",t:"友好、忠诚、爱社交，最可靠的伙伴"},
+  {n:"鸽子",e:"🕊️",t:"爱好和平，对家庭有强烈的归属感"},
+  {n:"羊驼",e:"🦙",t:"毛茸茸的外表下藏着固执的坚守"},
+  {n:"蜗牛",e:"🐌",t:"慢节奏、注重细节，默默背着小家"}]},
+{mbti:"INFJ",name:"提倡者",theme:"洞察与理想",color:"#94a3b8",
+ desc:"你比大多数人看得更透，心里总住着一个别人不太理解的理想。你看似疏离，却会为了认定的人拼尽全力。你的精神世界很大，别惊讶于别人跟不上你。",
+ a:[
+  {n:"孤狼",e:"🐺",t:"有洞察力、忠诚、保护性强，独立又温暖"},
+  {n:"天鹅",e:"🦢",t:"优雅、忠贞、追求完美，精神世界高贵"},
+  {n:"独角兽",e:"🦄",t:"神秘、理想主义、纯净，是精神的领航者"},
+  {n:"凤凰",e:"🐦‍🔥",t:"神秘，能在绝境中涅槃重生"}]},
+{mbti:"INTJ",name:"建筑师",theme:"智慧与远见",color:"#60a5fa",
+ desc:"你是未来的建筑师。你比谁都早看到大局，在脑子里搭好系统，三年后的路你早已想清楚。你享受独处，不需要赞美。记住别把人也当流程节点，偶尔看看人心。",
+ a:[
+  {n:"猫头鹰",e:"🦉",t:"智慧、独立、有远见，黑夜里的智者"},
+  {n:"乌鸦",e:"🐦‍⬛",t:"极其聪明，善于观察，能看透事物本质"},
+  {n:"章鱼",e:"🐙",t:"智商极高、思维复杂，灵活且深不可测"}]},
+{mbti:"ISTP",name:"鉴赏家",theme:"机智与灵活",color:"#ef4444",
+ desc:"你是动手型高手：看到东西就想拆开，遇到问题手比嘴快。冷静、高效、从不慌张。短板是三分钟热度——挑一件事做透，你会非常厉害。",
+ a:[
+  {n:"狐狸",e:"🦊",t:"机智、灵活、好奇，游刃有余应对一切"},
+  {n:"蛇",e:"🐍",t:"冷静、敏锐、蛰伏，一击必中"},
+  {n:"变色龙",e:"🦎",t:"适应力极强，能完美融入各种环境"},
+  {n:"蝎子",e:"🦂",t:"冷静孤僻，自我保护和反击能力强大"}]},
+{mbti:"ISFP",name:"探险家",theme:"敏感与艺术",color:"#34d399",
+ desc:"你用感受和审美体验世界。你的日子有柔软度，也有诗意。你讨厌冲突，但心里有自己的坚持。你的敏感是天赋，拿去创造，别拿去伤害自己。",
+ a:[
+  {n:"兔子",e:"🐰",t:"敏感、和谐、有艺术性，柔软又灵动"},
+  {n:"考拉",e:"🐨",t:"随性、慵懒、平和，享受当下的宁静"},
+  {n:"刺猬",e:"🦔",t:"内心柔软，却用尖刺保护自己"}]},
+{mbti:"INFP",name:"调停者",theme:"理想与内心",color:"#a78bfa",
+ desc:"你活在自己的价值观里。外面的世界很吵，你心里有个小宇宙，只做让自己心动的事。你温和但有脊梁。世界没有你的标准模具，就别硬拧自己。",
+ a:[
+  {n:"猫",e:"🐱",t:"内向、敏感、独立，忽冷忽热但极度深情"},
+  {n:"熊猫",e:"🐼",t:"温和、佛系、热爱和平，无欲无求的萌物"},
+  {n:"萤火虫",e:"✨",t:"在暗处发光，微弱但充满希望与浪漫"},
+  {n:"水母",e:"🫧",t:"随波逐流、透明柔软，沉浸在梦幻内心"}]},
+{mbti:"INTP",name:"逻辑学家",theme:"分析与探索",color:"#7dd3fc",
+ desc:"你的脑回路是一台提问机：为什么、原理、本质、可能性。你爱思考胜过爱说话，常常一个问题琢磨到半夜。你看起来松弛，思想深度却吓人。别把事想全了才动手。",
+ a:[
+  {n:"鹦鹉",e:"🦜",t:"好奇、分析力强，喜欢探索和模仿"},
+  {n:"松鼠",e:"🐿️",t:"思维活跃，喜欢囤积知识，脑子转得飞快"},
+  {n:"蜘蛛",e:"🕷️",t:"缜密、有耐心，默默编织复杂的逻辑网"},
+  {n:"蝙蝠",e:"🦇",t:"视角独特，用声波探索黑夜里的真相"}]},
+{mbti:"ESTP",name:"企业家",theme:"冒险与活力",color:"#f97316",
+ desc:"你的生命里永远有游乐场。你快、直接、行动派，越是混乱你越兴奋，越是危急你越冷静。你不怕输，只怕不开始。学会把注意力留久一点，你会更可怕。",
+ a:[
+  {n:"猎豹",e:"🐆",t:"冒险、活力充沛、适应性强，风驰电掣"},
+  {n:"老虎",e:"🐯",t:"霸气、充满力量，天生的征服者"},
+  {n:"鲨鱼",e:"🦈",t:"目标感和进攻性极强，竞争中永远敏锐"}]},
+{mbti:"ESFP",name:"表演者",theme:"热情与社交",color:"#ec4899",
+ desc:"有你在，日子就有颜色。你热情直接、自来熟，是任何场合的气氛担当。弱点是情绪跟着曲线走——把热情花在一件重要的事上，你会更闪。",
+ a:[
+  {n:"孔雀",e:"🦚",t:"外向、热情、爱社交，天生的舞台焦点"},
+  {n:"海豚",e:"🐬",t:"聪明、友善、爱互动，人群中的开心果"},
+  {n:"水獭",e:"🦦",t:"调皮、爱玩、喜欢群居，总能带来欢乐"},
+  {n:"斑马",e:"🦓",t:"热爱群居、个性鲜明，善于在集体中展现自我"}]},
+{mbti:"ENFP",name:"竞选者",theme:"自由与创新",color:"#c084fc",
+ desc:"你是梦想家本家。你对世界永远好奇，永远有新的火苗在烧。别人说你散，其实你只是在找值得燃烧的事。烧透那一次，会很惊艳。",
+ a:[
+  {n:"蝴蝶",e:"🦋",t:"自由、创新、好奇，到处飞舞寻找美好"},
+  {n:"蜂鸟",e:"🐦",t:"充满活力，思维敏捷，对世界充满好奇"},
+  {n:"长颈鹿",e:"🦒",t:"视野独特，性格温和，喜欢社交与和平"}]},
+{mbti:"ENTP",name:"辩论家",theme:"聪明与挑战",color:"#fb923c",
+ desc:"你爱辩论、爱抬杠、爱挑战，问题越绕你越兴奋。你的脑子是派对烟花，别人想一步你想到十步。记住：学会收束的辩手，比最能吵的更可怕。",
+ a:[
+  {n:"猴子",e:"🐵",t:"聪明、机智、爱挑战，点子多的小捣蛋鬼"},
+  {n:"鳄鱼",e:"🐊",t:"耐心、冷眼旁观，关键时刻冷不丁来一下"},
+  {n:"浣熊",e:"🦝",t:"脑子灵光，爱探索未知，善用聪明的办法"}]},
+{mbti:"ESTJ",name:"总经理",theme:"领导与组织",color:"#eab308",
+ desc:"你天生有当头的料。优先级清晰、决策果断、执行力拉满，秩序和效率就是你的安全感。别人说你强势，但团队没你不行。偶尔松一松，团队不会散。",
+ a:[
+  {n:"狮子",e:"🦁",t:"领导力强、有组织、自信，王者的风范"},
+  {n:"大象",e:"🐘",t:"稳重、有权威、记忆力强，群体的领航者"},
+  {n:"骏马",e:"🐴",t:"执行力强、一往无前，充满责任感"},
+  {n:"河马",e:"🦛",t:"看似慢吞吞，决定起来势不可挡"}]},
+{mbti:"ESFJ",name:"执政官",theme:"友好与社交",color:"#f59e0b",
+ desc:"你是团里最让人安心的存在。记得所有人的生日，照顾所有人的情绪，把队伍带得热热闹闹。你的忠诚是明牌。记住：一直把别人放前面的人，也需要被问一句「你还好吗」。",
+ a:[
+  {n:"企鹅",e:"🐧",t:"重视家庭、有集体荣誉感，抱团取暖"},
+  {n:"火烈鸟",e:"🦩",t:"喜欢群居、外表华丽，热爱社交与展示"},
+  {n:"海马",e:"🐟",t:"重视家庭责任、温和友善，用心照顾下一代"}]},
+{mbti:"ENFJ",name:"主人公",theme:"洞察与鼓舞",color:"#0ea5e9",
+ desc:"你既能带动一群人，又看得懂每个人的心思。你不只是领导者，更像领路人，希望每个人都变好。你的能量是天赋，别泼给不珍惜你的人。",
+ a:[
+  {n:"老鹰",e:"🦅",t:"有洞察力、领导力强、鼓舞人心，带众人高飞"},
+  {n:"鲸鱼",e:"🐳",t:"温柔而强大的力量，有深沉的智慧"},
+  {n:"信天翁",e:"🪶",t:"视野极宽，在风暴中指明方向"}]},
+{mbti:"ENTJ",name:"指挥官",theme:"果断与远见",color:"#475569",
+ desc:"你是带队冲锋的指挥官。目标清晰、意志坚决，越危急你越冷静。野心推着你向前，也会让你忘了看人——带队的路上，记得回头看一眼队伍。",
+ a:[
+  {n:"头狼",e:"🐺",t:"领导力强、有远见、果断，开疆拓土"},
+  {n:"黑熊",e:"🐻",t:"充满力量，领地意识与统治力强"},
+  {n:"龙",e:"🐲",t:"野心与霸气，目标宏大，能呼风唤雨"}]}
+];
+
+/* ========= 32 题 × 4 维度，A=维度1字母，B=维度2字母，C=中立 ========= */
+const DIMS = [
+ {label:"能量来源 E / I", a:"E", b:"I", tie:"I", color:"#f97316",
+  qs:[
+  {q:"在周末的社交聚会上，你通常？",o:["穿梭人群中，和很多人甚至陌生人都聊得火热，越聊越兴奋","只和几个熟识的知己待在角落，聚会结束后需要独处回血","看情况，既会寒暄几句，也享受在旁边安静观察"]},
+  {q:"忙碌了一周后，最能让你回血的方式是？",o:["叫上朋友去吃热闹的餐厅、逛街或参加派对","关掉手机，一个人待在家里看电影、读书或打游戏","做点自己感兴趣的安静爱好，偶尔回复一下朋友的消息"]},
+  {q:"面对一个全新的复杂问题，你会？",o:["马上找人讨论，在头脑风暴和大声交流中理清思路","一个人在脑子里反复推演，想清楚了才告诉别人","先自己写个大纲，再找一两个人核实想法"]},
+  {q:"团队会议中，你更倾向？",o:["积极发言，甚至主动掌控会议节奏","安静倾听，被点名或必须表达时才开口","在关键时刻发言，平时做安静的倾听者"]},
+  {q:"接到一个意料之外的来电，你的第一反应？",o:["兴奋或好奇，马上接起来看看什么事","犹豫一下，希望对方发短信，让自己有点准备再接","看是谁打来的，重要的接，不重要的装没看见"]},
+  {q:"你理想的工作环境是？",o:["开放式办公，热闹随时能交流","独立安静的隔间，有充分的私人空间","灵活办公，有会议室也有安静区，可自由切换"]},
+  {q:"听到好消息时，你的庆祝方式是？",o:["立刻呼朋唤友，请大家吃饭喝酒","独自享受这份喜悦，在心里默默品味","买件一直想买的东西犒劳自己，或分享给最亲的人"]},
+  {q:"你更喜欢别人这样形容你？",o:["热情洋溢、充满活力","沉稳内敛、深思熟虑","温和友善、平易近人"]}]},
+ {label:"认知方式 S / N", a:"S", b:"N", tie:"N", color:"#38bdf8",
+  qs:[
+  {q:"学新技能时，你更喜欢？",o:["跟着详细的手册一步步操作，注重细节","先了解大概念和背后原理，自己摸索","先看别人怎么做，再自己上手试错"]},
+  {q:"读小说或看电影，你更关注？",o:["具体的剧情走向、画面细节和人物对话","故事背后的隐喻、象征和未来的可能性","角色的情感变化和人物关系的逻辑"]},
+  {q:"做重要决定时，你更相信？",o:["过往经验、客观事实和确凿的数据","自己的直觉、灵感和对未来的预判","逻辑分析加一点点直觉的指引"]},
+  {q:"规划一次旅行，你通常会？",o:["制定详细攻略，精确到每小时去哪吃什么","只定机票酒店，剩下随遇而安，享受未知","定几个主要目标，其他时间自由发挥"]},
+  {q:"和人聊天时，你更容易注意到？",o:["对方话语里的具体细节和前后逻辑","弦外之音和背后的潜在可能","对方的情绪状态和肢体语言"]},
+  {q:"你经常会？",o:["专注当下，脚踏实地做好眼前事","陷入天马行空的想象，琢磨「如果……会怎样」","在现实基础上，偶尔展望一下未来"]},
+  {q:"旧方法解决不了问题时，你会？",o:["改进旧方法，寻找更细致的解决方案","直接抛弃旧方法，发明全新的玩法","借鉴其他领域的经验，跨界解决问题"]},
+  {q:"你更喜欢哪类书？",o:["纪实文学、操作指南、真实历史事件","科幻小说、哲学思辨、想象力极强的散文","人物传记、心理分析、社会现象探讨"]}]},
+ {label:"决策依据 T / F", a:"T", b:"F", tie:"F", color:"#34d399",
+  qs:[
+  {q:"朋友跟你吐槽工作，你倾向于？",o:["帮 TA 分析问题，给出具体解决方案","安慰 TA、站在 TA 那边同仇敌忾","先倾听安抚情绪，等 TA 平静了再一起想办法"]},
+  {q:"团队合作中，你更看重？",o:["效率、公平、任务是否被正确完成","团队氛围和谐和每个人的感受","任务完成的同时，尽量照顾大家的情绪"]},
+  {q:"必须批评别人的工作时，你会？",o:["直接指出错误，对事不对人","非常委婉，先夸再提不足，怕伤到对方","客观陈述事实，并给出建设性的修改建议"]},
+  {q:"你觉得更重要是？",o:["理智与真相","善良与共情","在真相的基础上，尽量不伤到别人"]},
+  {q:"和人起争执时，你更容易因为什么生气？",o:["对方逻辑漏洞百出，或者显得很蠢","对方态度恶劣，不顾及你的感受","双方无法理解彼此，沟通陷入僵局"]},
+  {q:"别人通常评价你？",o:["冷静、客观、公正","温暖、体贴、善解人意","讲道理但也很有人情味"]},
+  {q:"面对一部评价两极的电影，你会？",o:["先看评分和客观影评分析，再决定看不看","看身边朋友的真实感受，大家都说好我就看","感兴趣就去看，好不好看自己说了算"]},
+  {q:"规则和道德冲突时，你会？",o:["坚持规则，没有规矩不成方圆","灵活处理，人的感受比规则更重要","具体情况具体分析，尽量找平衡"]}]},
+ {label:"生活方式 J / P", a:"J", b:"P", tie:"P", color:"#c084fc",
+  qs:[
+  {q:"你的书桌或办公桌通常是？",o:["干净整洁，所有物品各归其位","看起来有点乱，但自己总能立刻找到","大面上整洁，但抽屉里可能有点乱"]},
+  {q:"面对一个月后的截止日期，你会？",o:["制定详细计划，每天完成一点，提前搞定","不到最后一刻不动手，享受压力下的爆发","前期慢悠悠，后期开始冲刺"]},
+  {q:"你的日常作息更偏向？",o:["规律有计划，按时吃饭睡觉，按部就班","随心所欲，困了就睡饿了就吃，节奏随性","有大致框架，但允许偶尔熬夜或赖床"]},
+  {q:"有人临时改了早已约好的计划，你会？",o:["烦躁或焦虑，讨厌计划被打乱","无所谓，甚至觉得有了新可能，挺兴奋","有点无奈，但理由合理也能接受并调整"]},
+  {q:"对「说走就走的旅行」，你的态度？",o:["绝对不行，没计划我会没安全感","太棒了！未知的风景才最迷人","可以接受，但住的地方得先定好"]},
+  {q:"做拼图或解谜题时，你会？",o:["一定要一口气拼完、解开才痛快","拼一半玩一半，过几天没兴致就放下","设定小目标，做完休息，剩下的明天继续"]},
+  {q:"面对未来生活，你更偏向？",o:["有清晰的目标和长远规划","走一步看一步，享受当下的每一刻","有大致的方向，但细节保持灵活"]},
+  {q:"对「拖延症」你怎么看？",o:["无法接受，事没做完我连觉都睡不好","这是我的风格，死线才是第一生产力","偶尔会拖，但大部分时候能稳住进度"]}]}
+];
+const TOTAL = 32;
+
+/* ========= 逻辑 ========= */
+let cur = 0, counts = {}, myType = null, myAnimal = null;
+
+function startQuiz(){
+  cur = 0; counts = {};
+  show("view-quiz"); renderQ();
+}
+function dimOf(i){ return Math.floor(i/8); }
+function renderQ(){
+  const d = DIMS[dimOf(cur)], item = d.qs[cur % 8];
+  document.getElementById("qcount").textContent = `第 ${cur+1} / ${TOTAL} 题 · ${d.label}`;
+  document.getElementById("progbar").style.width = (cur/TOTAL*100)+"%";
+  document.getElementById("qtext").textContent = item.q;
+  const box = document.getElementById("qopts"); box.innerHTML = "";
+  item.o.forEach((t,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="tag" style="color:${d.color};border-color:${d.color}55">${"ABC"[i]}</span><span>${t}</span>`;
+    b.onclick = ()=>{
+      if(i===0) counts[d.a]=(counts[d.a]||0)+1;
+      else if(i===1) counts[d.b]=(counts[d.b]||0)+1;
+      cur++;
+      if(cur < TOTAL) renderQ(); else renderType();
+    };
+    box.appendChild(b);
+  });
+}
+function pick(d){
+  const A = counts[d.a]||0, B = counts[d.b]||0;
+  return A > B ? d.a : B > A ? d.b : d.tie;
+}
+function show(id){
+  ["view-gate","view-home","view-quiz","view-final"].forEach(v=>
+    document.getElementById(v).classList.toggle("hidden", v!==id));
+  window.scrollTo(0,0);
+}
+function renderType(){
+  document.getElementById("progbar").style.width = "100%";
+  const L = [pick(DIMS[0]),pick(DIMS[1]),pick(DIMS[2]),pick(DIMS[3])].join("");
+  myType = TYPES.find(t=>t.mbti===L);
+  /* 自动定一只：按答题模式确定，同答案永远同结果 */
+  const h = (counts.E||0)*7+(counts.I||0)*11+(counts.S||0)*13+(counts.N||0)*17
+          + (counts.T||0)*19+(counts.F||0)*23+(counts.J||0)*29+(counts.P||0)*31;
+  buildFinal(myType.a[h % myType.a.length]);
+}
+function buildFinal(an){
+  myAnimal = an;
+  window._result = {type:myType, animal:an};
+  const T = myType;
+  document.getElementById("f-emoji").textContent = an.e;
+  document.getElementById("f-name").textContent = `你是「${an.n}」`;
+  document.getElementById("f-sub").textContent = `${T.mbti} · ${T.name} · ${T.theme}`;
+  document.getElementById("f-one").textContent = an.t;
+  document.getElementById("f-typedesc").textContent = T.desc;
+  const bars = document.getElementById("f-bars"); bars.innerHTML = "";
+  DIMS.forEach(d=>{
+    const A=counts[d.a]||0, B=counts[d.b]||0, C=8-A-B;
+    const total=A+B+C;
+    const won=[pick(d)];
+    const myN = won[0]===d.a?A:B;
+    const pct = total?Math.round(myN/total*100):50;
+    const row = document.createElement("div"); row.className="bar";
+    row.innerHTML = `<div class="bl"><span><b>${won[0]}</b> · ${d.label}</span><span>A×${A} B×${B} C×${C}</span></div>
+      <div class="bt"><i style="width:0;background:${d.color}"></i></div>`;
+    bars.appendChild(row);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ row.querySelector("i").style.width=pct+"%"; }));
+  });
+  const chips = document.getElementById("f-chips"); chips.innerHTML = "";
+  an.t.split("、").forEach(p=>{
+    const s=document.createElement("span"); s.className="chip"; s.textContent=p; chips.appendChild(s);
+  });
+  show("view-final");
+}
+function shareResult(){
+  const T = myType, an = myAnimal;
+  if(!an) return;
+  const text = `我在「动物系人格测试」测出 ${T.mbti}·${T.name}，选了 ${an.e}${an.n}（${an.t}）。想测的朋友找我要链接和兑换码～`;
+  if(navigator.share){ navigator.share({title:"动物系人格测试",text:text,url:location.href}).catch(()=>{}); }
+  else{
+    (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject())
+      .then(()=>alert("结果文案已复制，去粘贴分享吧 🐾"))
+      .catch(()=>alert(text));
+  }
+}
+function goHome(){ show("view-home"); }
+
+/* ========= 兑换码门禁（100 码池） ========= */
+const CODES_B64 = "WyJSOUVIViIsIjJORFc5IiwiM1NDNDYiLCJOSDlTUyIsIlpTVExXIiwiSkVWNUwiLCJQMlJDViIsIlY4NUtTIiwiSjlKM0QiLCJHQzRGVSIsIkhISzlHIiwiODlVRkciLCJGQ0FGViIsIjlERzRFIiwiQkw0U1giLCJLOUxFSCIsIjlTUFY2IiwiNVRNSlQiLCI4REJXTCIsIkhTWU1aIiwiVU5BNkMiLCJCSlU2TSIsIjJGQkNGIiwiWURRRDgiLCJXQUhEQiIsIjNRUlFFIiwiS1lXS0UiLCJLOEFIOSIsIlE1WTVHIiwiWFhIVDQiLCIyUlpWQiIsIjg2RjJSIiwiM01QN0giLCI1MjhCSiIsIjY4VUM2IiwiRDVRQ1MiLCI2N1I1WiIsIktHWEhRIiwiR0RCRFUiLCJCOUFXUyIsIjhUUlpCIiwiSDc2UFEiLCJXSlBDRyIsIkFaVUtZIiwiSFBONk4iLCJUSkZTMyIsIldWUkxaIiwiNDM3TloiLCIyQzM1SiIsIlJOTkdKIiwiNUdaQ1MiLCJQUzJKTSIsIkxVMzM5IiwiRDYyOVAiLCJSQlVVRSIsIkFUUEZMIiwiQjJINTIiLCJOWUYzVSIsIlpZWFdWIiwiQVhDR0IiLCJYQ041UiIsIkRKRDJGIiwiUjJWWEIiLCJURFA5MyIsIkdGVU1SIiwiOVpONVciLCJQR0Q2WSIsIk5OTFpGIiwiU1ZZWkIiLCI3UjJHUiIsIlROQk02IiwiRVJOV1IiLCJZS01HRyIsIkFFQkZQIiwiQjhDRVYiLCJTR1VFQyIsIlE0N0JBIiwiRjQyOFgiLCI3RFBSQSIsIjIyUU02IiwiMzhCOEYiLCIyR0JGRSIsIlFROTNSIiwiNzVONlAiLCJEOExLTCIsIlU2NVpTIiwiNFQ2Sk0iLCI5MzNMTiIsIjNLM1dOIiwiUVc3NDUiLCJVWkQ5QyIsIkNIQlA1IiwiSkRCQVQiLCJCRkhDTCIsIjdSTEY3IiwiQlVYM0oiLCJRNDhURSIsIk5QWU5GIiwiV1pFMk0iLCJCWFBKUyJd";
+function checkCode(){
+  const v = document.getElementById("code-input").value.trim().toUpperCase();
+  const err = document.getElementById("gate-err");
+  let ok=false;
+  try{ ok = JSON.parse(atob(CODES_B64)).includes(v); }catch(e){}
+  if(ok){
+    try{ localStorage.setItem("at_unlocked","1"); }catch(e){}
+    show("view-home");
+  } else err.textContent = "兑换码不对，请核对购买后收到的码再试";
+}
+document.getElementById("code-input").addEventListener("keydown", e=>{
+  if(e.key==="Enter") checkCode();
+});
+(function initGate(){
+  let unlocked=false;
+  try{ unlocked = localStorage.getItem("at_unlocked")==="1"; }catch(e){}
+  show(unlocked ? "view-home" : "view-gate");
+})();
+</script>
+</body>
+</html>
